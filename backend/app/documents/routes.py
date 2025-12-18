@@ -25,21 +25,19 @@ async def upload_document(
 ):
     file_path = None
     try:
-        # Step 1: Check if user already has a file with this name
+        # Check if user already has a file with this name
         existing_doc = db.query(Document).filter(
             Document.user_id == current_user.id,
             Document.filename == file.filename
         ).first()
         
-        duplicate_warning = False
         if existing_doc:
-            duplicate_warning = True
             print(f"⚠️ User already has a document named '{file.filename}'")
         
-        # Step 2: Save file to disk (with unique doc_id, so no conflict)
+        # Save file to disk (with unique doc_id, so no conflict)
         file_path, doc_id = await save_file(file, str(current_user.id))
         
-        # Step 3: Process document
+        # Process document
         chunks = process_document(file_path)
 
         # Step 4: Generate & store embeddings
@@ -52,7 +50,7 @@ async def upload_document(
         )
         print(f"✅ Stored {chunks_stored} embeddings in ChromaDB")
         
-        # Step 5: Create database record
+        # Create database record
         document = Document(
             id=doc_id,
             user_id=current_user.id,
@@ -132,13 +130,13 @@ async def chat(
     This is the main RAG endpoint!
     """
     
-    # Step 1: Generate answer using RAG
+    # Generate answer using RAG
     result = generate_answer(
         question=request.question,
         user_id=str(current_user.id)
     )
     
-    # Step 2: Return response
+    # Return response
     return ChatResponse(
         answer=result['answer'],
         sources=result['sources'],

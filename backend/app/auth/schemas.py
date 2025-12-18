@@ -1,13 +1,10 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 from datetime import datetime
 from uuid import UUID
 
 class GoogleAuthRequest(BaseModel):
     """Data received from frontend after Google OAuth"""
-    # email: str for development/testing purpose
-    # name: str
-    # google_id: str
-    token: str # Now receives Google ID token
+    token: str # Google ID token
 
 
 class UserResponse(BaseModel):

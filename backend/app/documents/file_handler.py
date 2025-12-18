@@ -15,12 +15,12 @@ def validate_file(file: UploadFile) -> None:
     Validates uploaded file.
     
     """
-    # Step 1: Check file extension
+    # Check file extension
 
     if Path(file.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
         raise HTTPException(400, "Invalid file type")
     
-    # Step 2: Check file size
+    # Check file size
     
     file.file.seek(0, 2) 
 
@@ -31,7 +31,7 @@ def validate_file(file: UploadFile) -> None:
     if size > MAX_FILE_SIZE:
       raise HTTPException(400, "File too large")
     
-    # Step 3: Check file has content
+    # Check file has content
     if size == 0:
       raise HTTPException(400, "Empty file")
     
@@ -45,24 +45,24 @@ async def save_file(file: UploadFile, user_id: str) -> tuple[str, str]:
         tuple: (file_path, document_id)
     
     """
-    # Step 1: Validate file first
+    # Validate file first
     validate_file(file)
     
-    # Step 2: Create user directory
+    # Create user directory
     user_dir = UPLOAD_DIR / user_id
     user_dir.mkdir(parents=True, exist_ok=True)
     
-    # Step 3: Generate document ID and filename
+    # Generate document ID and filename
     doc_id = str(uuid4())
     file_extension = Path(file.filename).suffix.lower()
     new_filename = f"{doc_id}{file_extension}"
     file_path = user_dir / new_filename
     
-    # Step 4: Save file
+    # Save file
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     
-    # Step 5: Return path and ID
+    # Return path and ID
     return (str(file_path), doc_id)
 
 
@@ -75,6 +75,6 @@ def delete_file(file_path: str) -> None:
     - Processing fails and needs cleanup
     """
     
-    # Step 1: Check if file exists
+    # Check if file exists
     if Path(file_path).exists():
         Path(file_path).unlink()

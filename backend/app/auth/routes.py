@@ -17,7 +17,7 @@ def google_auth(auth_data: GoogleAuthRequest, db: Session = Depends(get_db)):
     Receives Google ID token, verifies it, creates/finds user.
     """
     try:
-        # ✅ Step 1: Verify Google token and get user info
+        # Verify Google token and get user info
         google_user = verify_google_token(auth_data.token)
         
     except ValueError as e:
@@ -26,13 +26,13 @@ def google_auth(auth_data: GoogleAuthRequest, db: Session = Depends(get_db)):
             detail=f"Invalid Google token: {str(e)}"
         )
     
-    # Step 2: Check if user exists
+    # Check if user exists
     user = db.query(User).filter(
         (User.email == google_user["email"]) | 
         (User.google_id == google_user["google_id"])
     ).first()
     
-    # Step 3: Create user if doesn't exist
+    # Create user if doesn't exist
     if not user:
         user = User(
             email=google_user["email"],

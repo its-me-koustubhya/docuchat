@@ -14,7 +14,6 @@ def build_prompt(chunks: List[Dict], question: str) -> str:
     Returns:
         Formatted prompt string
     """
-    # TODO: Implement prompt building
     
     # Build context from chunks
     context = "\n\n".join([
@@ -50,10 +49,10 @@ def generate_answer(question: str, user_id: str) -> Dict:
         Dict with 'answer' and 'sources'
     """
     
-    # Step 1: Search for relevant chunks
+    # Search for relevant chunks
     chunks = search_similar_chunks(query=question, user_id=user_id, n_results=5)
     
-    # Step 2: Check if we found anything
+    # Check if we found anything
     if not chunks:
         return {
             'answer': "I couldn't find any relevant information in your documents.",
@@ -61,10 +60,10 @@ def generate_answer(question: str, user_id: str) -> Dict:
             'chunks_used': 0
         }
     
-    # Step 3: Build prompt
+    # Build prompt
     prompt = build_prompt(chunks, question)
     
-    # Step 4: Call Groq API
+    # Call Groq API
     client = Groq(api_key=os.getenv("GROQ_API_KEY"))
     response = client.chat.completions.create(
         model=os.getenv("MODEL_NAME"),
@@ -76,10 +75,10 @@ def generate_answer(question: str, user_id: str) -> Dict:
         max_tokens=500
     )
     
-    # Step 5: Extract answer
+    # Extract answer
     answer = response.choices[0].message.content
     
-    # Step 6: Format sources
+    # Format sources
     sources = [
         {
             'filename': chunk['metadata']['filename'],

@@ -55,13 +55,13 @@ def generate_embeddings(texts: List[str]) -> List[List[float]]:
         List of embeddings (each embedding is a list of 384 floats)
     """
 
-    # Step 1: Get model
+    # Get model
     model = get_embedding_model()
     
-    # Step 2: Generate embeddings
+    # Generate embeddings
     embeddings = model.encode(texts)
     
-    # Step 3: Convert to list of lists (ChromaDB requires this format)
+    # Convert to list of lists (ChromaDB requires this format)
     return embeddings.tolist()
     
 
@@ -84,13 +84,13 @@ def store_embeddings(
         Number of chunks stored
     """
     
-    # Step 1: Generate embeddings for all chunks
+    # Generate embeddings for all chunks
     embeddings = generate_embeddings(chunks)
     
-    # Step 2: Get collection
+    # Get collection
     collection = get_or_create_collection()
     
-    # Step 3: Prepare IDs and metadata
+    # Prepare IDs and metadata
     ids = [f"{document_id}_chunk_{i}" for i in range(len(chunks))]
     metadatas = [
         {
@@ -102,7 +102,7 @@ def store_embeddings(
         for i in range(len(chunks))
     ]
     
-    # Step 4: Add to ChromaDB
+    # Add to ChromaDB
     collection.add(
         documents=chunks,      # Original text
         embeddings=embeddings, # Vector representations
@@ -130,20 +130,20 @@ def search_similar_chunks(
         List of dicts with 'text', 'metadata', 'distance'
     """
     
-    # Step 1: Generate embedding for the query
+    # Generate embedding for the query
     query_embedding = generate_embeddings([query])[0]
     
-    # Step 2: Get collection
+    # Get collection
     collection = get_or_create_collection()
     
-    # Step 3: Search ChromaDB
+    # Search ChromaDB
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=n_results,
         where={"user_id": user_id}  # ← CRITICAL: Only search user's docs!
     )
     
-    # Step 4: Format results
+    # Format results
     formatted_results = []
     for i in range(len(results['documents'][0])):
         formatted_results.append({
@@ -162,13 +162,13 @@ def delete_document_embeddings(document_id: str):
     Used when user deletes a document.
     """
     
-    # Step 1: Get collection
+    # Get collection
     collection = get_or_create_collection()
     
-    # Step 2: Get all IDs for this document
+    # Get all IDs for this document
     results = collection.get(where={"document_id": document_id})
     
-    # Step 3: Delete them
+    # Delete them
     if results['ids']:
         collection.delete(ids=results['ids'])
     

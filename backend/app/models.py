@@ -16,7 +16,7 @@ class User(Base):
     name = Column(String(100), nullable= True)
     created_at = Column(DateTime(timezone=True) , default=lambda: datetime.datetime.now(datetime.timezone.utc))
 
-    documents = relationship("Document", back_populates="owner")
+    documents = relationship("Document", back_populates="users")
 
 class Document(Base):
     __tablename__ = "documents"  # Table name in PostgreSQL
@@ -32,4 +32,4 @@ class Document(Base):
     chunk_count = Column(Integer, default=0)
     uploaded_at = Column(DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
 
-    owner = relationship("User", back_populates="documents")
+    users = relationship("User", back_populates="documents")

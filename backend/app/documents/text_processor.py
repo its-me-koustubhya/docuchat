@@ -20,10 +20,10 @@ def extract_text(file_path: str) -> str:
         ValueError: If file type not supported or extraction fails
     """
     
-    # Step 1: Get file extension
+    # Get file extension
     file_extension = Path(file_path).suffix.lower()
     
-    # Step 2: Extract based on file type
+    # Extract based on file type
     if file_extension == ".pdf":
         return extract_from_pdf(file_path)
     elif file_extension == ".docx":
@@ -37,40 +37,40 @@ def extract_text(file_path: str) -> str:
 def extract_from_pdf(file_path: str) -> str:
     """Extract text from PDF using pypdf."""
     
-    # Step 1: Open PDF with PdfReader
+    # Open PDF with PdfReader
     reader = PdfReader(file_path)
     
-    # Step 2: Extract text from each page
+    # Extract text from each page
     text_parts = []
     for page in reader.pages:
         text = page.extract_text()
         if text.strip():  # Only add non-empty pages
             text_parts.append(text)
     
-    # Step 3: Join all pages with newlines
+    # Join all pages with newlines
     return "\n\n".join(text_parts)
 
 
 def extract_from_docx(file_path: str) -> str:
     """Extract text from DOCX using python-docx."""
     
-    # Step 1: Open document
+    # Open document
     doc = DocxDocument(file_path)
     
-    # Step 2: Extract text from paragraphs
+    # Extract text from paragraphs
     text_parts = []
     for paragraph in doc.paragraphs:
         if paragraph.text.strip():
             text_parts.append(paragraph.text)
     
-    # Step 3: Join paragraphs
+    # Join paragraphs
     return "\n\n".join(text_parts)
 
 
 def extract_from_txt(file_path: str) -> str:
     """Extract text from TXT file."""
     
-    # Step 1: Read file with UTF-8 encoding
+    # Read file with UTF-8 encoding
     with open(file_path, "r", encoding="utf-8") as f:
         return f.read()
 
@@ -85,13 +85,13 @@ def clean_text(text: str) -> str:
     - Remove special characters (optional)
     """
     
-    # Step 1: Replace multiple spaces with single space
+    # Replace multiple spaces with single space
     text = re.sub(r' +', ' ', text)
     
-    # Step 2: Replace multiple newlines with double newline
+    # Replace multiple newlines with double newline
     text = re.sub(r'\n\n+', '\n\n', text)
     
-    # Step 3: Strip leading/trailing whitespace
+    # Strip leading/trailing whitespace
     return text.strip()
     
 
@@ -108,7 +108,7 @@ def chunk_text(text: str, chunk_size: int = 500, chunk_overlap: int = 50) -> Lis
         List of text chunks
     """
     
-    # Step 1: Create text splitter
+    # Create text splitter
     text_splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size * 4,  # Convert tokens to approx characters
         chunk_overlap=chunk_overlap * 4,
@@ -116,10 +116,10 @@ def chunk_text(text: str, chunk_size: int = 500, chunk_overlap: int = 50) -> Lis
         separators=["\n\n", "\n", ". ", " ", ""]
     )
     
-    # Step 2: Split text
+    # Split text
     chunks = text_splitter.split_text(text)
     
-    # Step 3: Filter out very short chunks
+    # Filter out very short chunks
     chunks = [chunk for chunk in chunks if len(chunk.strip()) > 50]
     
     return chunks
@@ -132,20 +132,20 @@ def process_document(file_path: str) -> List[str]:
     This is the main function called from routes.
     """
 
-    # Step 1: Extract text
+    # Extract text
     text = extract_text(file_path)
     
-    # Step 2: Validate extracted text
+    # Validate extracted text
     if not text or len(text.strip()) < 100:
         raise ValueError("Document contains insufficient text")
     
-    # Step 3: Clean text
+    # Clean text
     text = clean_text(text)
     
-    # Step 4: Chunk text
+    # Chunk text
     chunks = chunk_text(text)
     
-    # Step 5: Validate chunks
+    # Validate chunks
     if not chunks:
         raise ValueError("Failed to create chunks from document")
     
