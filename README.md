@@ -15,6 +15,31 @@
 
 ---
 
+## 🎯 Quick Overview
+
+**What**: AI-powered document Q&A system using RAG (Retrieval-Augmented Generation)  
+**Why**: Enables users to upload documents and ask natural language questions about their content  
+**How**: Combines vector search (ChromaDB) with LLM reasoning (Llama 3.3) for accurate, cited answers
+
+### Use Cases
+
+- 📚 **Research**: Query academic papers and research documents
+- 📄 **Legal**: Search through contracts and legal documents
+- 📊 **Business**: Analyze reports and presentations
+- 📖 **Education**: Study from textbooks and lecture notes
+
+---
+
+## ✨ What Makes This Different
+
+✅ **Multi-User Support** - Complete user isolation with Google OAuth  
+✅ **Source Citations** - Every answer includes exact document references  
+✅ **Production-Ready** - FastAPI backend + React frontend  
+✅ **Semantic Search** - Vector embeddings for intelligent retrieval  
+✅ **Multiple Formats** - Supports PDF, DOCX, and TXT files
+
+---
+
 ## 🎯 What is DocuChat?
 
 DocuChat is a production-ready AI application that allows users to upload documents (PDF, DOCX, TXT) and have intelligent conversations about their content. Using advanced RAG technology, it provides accurate, context-aware answers with source citations.
@@ -408,14 +433,29 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📧 Contact
 
-**Project Link:** [https://github.com/its-me-koustubhya/docuchat](https://github.com/YOUR_USERNAME/docuchat)
+---
+
+## 👤 Author
+
+**Koustubhya Singh**  
+Python Developer | Data Analyst
+
+- 🌐 Website: [databyks.online](https://databyks.online)
+- 💼 LinkedIn: [koustubhya-singh](https://linkedin.com/in/koustubhya-singh)
+- 📧 Email: singh10api@gmail.com
+- 🐙 GitHub: [@its-me-koustubhya](https://github.com/its-me-koustubhya)
 
 ---
 
-<div align="center">
+## 📊 Stats
 
-**Built with ❤️ using FastAPI, React, and AI**
+![Python](https://img.shields.io/badge/Language-Python-56.7%25-blue)
+![JavaScript](https://img.shields.io/badge/Language-JavaScript-41.1%25-yellow)
 
-⭐ Star this repo if you found it helpful!
+**Project Complexity**: Advanced  
+**Tech Stack**: 8+ technologies  
+**Lines of Code**: 5000+
 
-</div>
+---
+
+⭐ **If this helped you, please star the repository!**
